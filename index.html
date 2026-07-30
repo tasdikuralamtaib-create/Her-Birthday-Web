@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন, আবরিনা ইসলাম অনামিকা! ❤️</title>
+    <!-- Google Fonts for Bengali typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fc6767 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Floating Hearts Background Animation */
+        .heart-bg {
+            position: absolute;
+            top: -10vh;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: 0;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(60px) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            max-width: 520px;
+            width: 100%;
+            z-index: 10;
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+            position: relative;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .lock-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: bounceIcon 2s infinite ease-in-out;
+        }
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #ff758c;
+            border-radius: 30px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+            background: #fff5f7;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .input-box:focus {
+            border-color: #d63031;
+            box-shadow: 0 0 20px rgba(255, 117, 140, 0.8);
+            background: #fff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff758c 0%, #d63031 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.4);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(214, 48, 49, 0.6);
+        }
+
+        .step {
+            display: none;
+            animation: slideUp 0.6s ease-in-out forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-badge {
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .secret-msg {
+            color: #2f3542;
+            font-size: 15px;
+            line-height: 1.9;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 6px solid #d63031;
+            white-space: pre-line;
+            text-align: left;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .error-msg {
+            color: #d63031;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .small-subtitle {
+            font-size: 15px;
+            color: #e84118;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            min-height: 24px;
+        }
+
+        .large-title {
+            font-size: 22px;
+            color: #d63031;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            white-space: pre-line;
+            min-height: 110px;
+        }
+
+        .animated-reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animated-reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline Styles */
+        .timeline-container {
+            text-align: left;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff758c;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .timeline-item {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #444;
+        }
+        .timeline-item strong {
+            color: #d63031;
+        }
+
+        /* Quiz Styles */
+        .quiz-wrapper {
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ff758c;
+            text-align: left;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .quiz-question {
+            font-weight: 600;
+            color: #d63031;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .quiz-options label {
+            display: block;
+            background: #fff;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            border: 1px solid #ffd1d8;
+            transition: 0.2s;
+        }
+        .quiz-options label:hover {
+            background: #ffe6eb;
+        }
+        .quiz-footer {
+            margin-top: 5px;
+            text-align: center;
+        }
+        .quiz-result {
+            font-size: 14px;
+            font-weight: 600;
+            min-height: 22px;
+        }
+
+        /* Promises Grid */
+        .promises-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .promise-card {
+            background: #fff0f3;
+            padding: 12px 15px;
+            border-radius: 15px;
+            border-left: 4px solid #ff758c;
+            font-size: 14px;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .promise-card strong {
+            color: #d63031;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Counter Box Styles */
+        .counter-box {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe6eb 100%);
+            border: 2px dashed #ff758c;
+            padding: 22px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .counter-title {
+            font-size: 16px;
+            color: #d63031;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .counter-digits {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Photo Slider */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: #111;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.05);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active-slide {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 50%;
+            transition: 0.3s;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover { background: rgba(214, 48, 49, 0.9); transform: translateY(-50%) scale(1.1); }
+        .prev-btn { left: 10px; }
+        .next-btn { right: 10px; }
+
+        .pulse-heart {
+            font-size: 45px;
+            color: #d63031;
+            animation: pulseAnim 1.2s infinite alternate;
+            margin-bottom: 8px;
+        }
+        @keyframes pulseAnim {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(214,48,49,0.4); }
+            100% { transform: scale(1.2); text-shadow: 0 0 25px rgba(214,48,49,0.8); }
+        }
+
+        .celebration-box {
+            position: relative;
+            animation: popUp 0.8s ease;
+        }
+        @keyframes popUp {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .final-finish-badge {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255,117,140,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="card" id="cardBox">
+        
+        <!-- STEP 1: Login -->
+        <div id="step1" class="step active">
+            <div class="lock-icon">🔒</div>
+            <h1>শুভ জন্মদিন, আবরিনা ইসলাম অনামিকা! ❤️</h1>
+            <p>আমার জীবনের সবচেয়ে বিশেষ মানুষটির দিন আজ। তোমার জন্য আমার পক্ষ থেকে একটি বিশেষ উপহার অপেক্ষা করছে। এটি আনলক করতে আমাদের বিশেষ দিনটির পাসওয়ার্ডটি নিচে লিখে <b>Enter</b> চাপো:</p>
+            
+            <input type="password" id="passwordInput" class="input-box" placeholder="পাসওয়ার্ড লিখুন..." autocomplete="off">
+            <button class="btn" onclick="checkPassword()">এন্ট্রি নাও</button>
+            <p id="errorText" class="error-msg">পাসওয়ার্ড ভুল হয়েছে প্রিয়! আমাদের এক হওয়ার বিশেষ দিনটি মনে করে আবার চেষ্টা করো ❤️</p>
+        </div>
+
+        <!-- STEP 2: Dedication & Typewriter -->
+        <div id="step2" class="step">
+            <div class="small-subtitle" id="typeSubtitle"></div>
+            <div class="large-title" id="typeTitle"></div>
+            <p id="typeDesc" class="animated-reveal">আমাদের এই সুন্দর পথচলার বিশেষ মুহূর্তে তোমার জন্য রয়েছে দারুণ সব সারপ্রাইজ। চলো একে একে সব দেখি!</p>
+            <button class="btn animated-reveal" id="step2Btn" onclick="nextStep(3)">আমাদের টাইমলাইন দেখি ➔</button>
+        </div>
+
+        <!-- STEP 3: Timeline -->
+        <div id="step3" class="step">
+            <h1>আমাদের সম্পর্কের টাইমলাইন ⏳</h1>
+            <p>আমাদের ভালোবাসার সুন্দর পথচলার কিছু স্মরণীয় অধ্যায়...</p>
+            
+            <div class="timeline-container">
+                <div class="timeline-item"><strong>প্রেম শুরু:</strong> ২৯.১১.২০২৩</div>
+                <div class="timeline-item"><strong>প্রথম কাছে আসা:</strong> ০৭.১২.২০২৩</div>
+                <div class="timeline-item"><strong>মেসেঞ্জার বিবাহ:</strong> ১১.০১.২০২৪</div>
+                <div class="timeline-item"><strong>প্রথম চেহারা দেখা:</strong> সিএনজিতে ঘুরার সময়</div>
+                <div class="timeline-item"><strong>স্মৃতি:</strong> হিসাব ছাড়া, অনেক মিষ্টি স্মৃতি...</div>
+                <div class="timeline-item"><strong>প্রেম শেষ:</strong> হয়নি, আর হবেও না কখনো</div>
+            </div>
+
+            <button class="btn" onclick="nextStep(4)">একসাথে কাটানো সময়ের হিসাব ➔</button>
+        </div>
+
+        <!-- STEP 4: Love Counter (Live) -->
+        <div id="step4" class="step">
+            <h1>জাদুকরী সময়ের হিসাব ⏱️</h1>
+            <p>২৯ নভেম্বর, ২০২৩ থেকে শুরু করে আমাদের একসাথে কাটানো মুহূর্তগুলোর লাইভ কাউন্টিং:</p>
+            
+            <div class="counter-box">
+                <div class="counter-title">⏳ একসাথে কাটানো সময়</div>
+                <div id="loveCounter" class="counter-digits">হিসাব করা হচ্ছে...</div>
+            </div>
+
+            <button class="btn" onclick="nextStep(5)">লাইভ বয়স ও হার্টবিট কাউন্ট ➔</button>
+        </div>
+
+        <!-- STEP 5: Live Age, Heartbeat & Breath Counter -->
+        <div id="step5" class="step">
+            <h1>লাইভ বয়স ও শরীরের স্পন্দন 💓</h1>
+            <p>৩১ জুলাই, ২০০৯ সালে এই পৃথিবীতে আসার পর থেকে তোমার রিয়েল-টাইম হিসাব:</p>
+            
+            <div class="counter-box" style="margin-bottom: 15px;">
+                <div class="counter-title">🎂 লাইভ বয়স</div>
+                <div id="ageTimerText" class="counter-digits" style="font-size: 15px;">গণনা করা হচ্ছে...</div>
+            </div>
+
+            <div class="counter-box" style="margin-bottom: 15px; padding: 14px;">
+                <div class="counter-title">💓 হার্টবিট কাউন্ট (লাইভ)</div>
+                <div class="counter-digits" style="font-size: 16px;"><span id="heartCountVal">...</span> বার</div>
+            </div>
+
+            <div class="counter-box" style="margin-bottom: 20px; padding: 14px;">
+                <div class="counter-title">🌬️ শ্বাস-প্রশ্বাস কাউন্ট (লাইভ)</div>
+                <div class="counter-digits" style="font-size: 16px;"><span id="breathCountVal">...</span> বার</div>
+            </div>
+
+            <button class="btn" onclick="nextStep(6)">স্মৃতির ফটো গ্যালারি ➔</button>
+        </div>
+
+        <!-- STEP 6: Photo Slider -->
+        <div id="step6" class="step">
+            <h1>আমাদের সুন্দর মুহূর্তগুলো 📸</h1>
+            <p>বউ, আমাদের কাটানো সেরা কিছু মুহূর্তের ঝলক রইলো তোমার জন্যে...</p>
+            
+            <div class="slider-container">
+                <div class="slide active-slide"><img src="IMG-20260521-WA0681.jpg" alt="Memory 1"></div>
+                <div class="slide"><img src="IMG-20260521-WA0378.jpg" alt="Memory 2"></div>
+                <div class="slide"><img src="IMG-20260521-WA0402.jpg" alt="Memory 3"></div>
+                <div class="slide"><img src="IMG-20260521-WA0575.jpg" alt="Memory 4"></div>
+                <div class="slide"><img src="IMG-20260521-WA0368.jpg" alt="Memory 5"></div>
+                <div class="slide"><img src="IMG-20260521-WA0442.jpg" alt="Memory 6"></div>
+                <div class="slide"><img src="IMG-20260521-WA0640.jpg" alt="Memory 7"></div>
+                <div class="slide"><img src="IMG-20260521-WA0445.jpg" alt="Memory 8"></div>
+
+                <button class="slider-btn prev-btn" onclick="changeSlide(-1)">❮</button>
+                <button class="slider-btn next-btn" onclick="changeSlide(1)">❯</button>
+            </div>
+
+            <button class="btn" onclick="nextStep(7)">লাভ ক্যুইজ চ্যালেঞ্জ ➔</button>
+        </div>
+
+        <!-- STEP 7: Love Quiz -->
+        <div id="step7" class="step">
+            <h1>লাভ ক্যুইজ চ্যালেঞ্জ 🧩</h1>
+            <p>দেখি আমার বউ কতটুকু মনে রেখেছে আমাদের কথা!</p>
+            
+            <div class="quiz-wrapper">
+                <div>
+                    <div id="quizQuestion" class="quiz-question"></div>
+                    <div id="quizOptions" class="quiz-options"></div>
+                </div>
+                <div class="quiz-footer">
+                    <div id="quizResult" class="quiz-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 8: Promises Box -->
+        <div id="step8" class="step">
+            <h1>তোমার জন্য আমার কিছু প্রতিশ্রুতি 💌</h1>
+            <p>বউজান, সারাজীবন তোমার সাথে থাকার ছোট কিছু প্রমিজ...</p>
+            
+            <div class="promises-grid">
+                <div class="promise-card">
+                    <strong>১. সবসময় হাসিখুশি রাখা</strong>
+                    তোমার মুখে সবসময় হাসি ফোটানোর জন্য যা যা করা লাগে, আমি তাই করব। কোনোদিন তোমাকে মন খারাপ করে থাকতে দেব না।
+                </div>
+                <div class="promise-card">
+                    <strong>২. আবদার পূরণ</strong>
+                    তোমার সব ছোট-বড় আবদারগুলো সাধ্যমতো হাসিমুখে পূরণ করার চেষ্টা করব।
+                </div>
+                <div class="promise-card">
+                    <strong>৩. ছায়া হয়ে পাশে থাকা</strong>
+                    জীবনের যেকোনো কঠিন পরিস্থিতিতে তোমার পরম নির্ভরতার জায়গা হয়ে আমি সবসময় পাশে থাকব।
+                </div>
+                <div class="promise-card">
+                    <strong>৪. অফুরন্ত ভালোবাসা</strong>
+                    প্রতিটি মুহূর্তে তোমাকে আগের চেয়েও বেশি ভালোবাসব, আর আমাদের এই ভালোবাসার কখনো শেষ হবে না।
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextStep(9)">শেষ সারপ্রাইজটি দেখবে না? ➔</button>
+        </div>
+
+        <!-- STEP 9: Final Secret Message -->
+        <div id="step9" class="step celebration-box">
+            <div class="pulse-heart">💖</div>
+            <div class="final-finish-badge">✨ চিরদিনের ভালোবাসার শেষ ফিনিশিং টাচ ✨</div>
+            <div class="success-badge">শুভ জন্মদিন, আমার সারা জীবনের জগত! 💌</div>
+            <div class="secret-msg">প্রিয় বউজান আমার,
+
+এই জন্মদিনে তোমার জন্যে এই ছোট্ট উপহার। এত্ত এত্ত দিন পাশে থেকে আমার দিনগুলো এত্তত্তত্ত রঙিন করার জন্যে ধন্যবাদ বউ। আমি তোমারে খুব ভালোবাসি। শুভ জন্মদিন বউজান আমার।
+
+তোমাকেই বুকে রাখি রোজ বারবার,
+ফিরে এসো হাত রেখে হাতে, আবদার!
+
+ইতি,
+তোমার তাসদিকুর আলম তায়্যিব।</div>
+            <p style="font-size: 14px; color: #777; margin-bottom: 15px;">সারাজীবন এভাবেই আমার পাশে থেকো ❤️</p>
+            <button class="btn" style="background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%); box-shadow: 0 5px 15px rgba(9,132,227,0.4);" onclick="restartApp()">🔄 পুনরায় পাসওয়ার্ডে ফিরে যান</button>
+        </div>
+
+    </div>
+
+    <script>
+        const correctPassword = "31072026";
+        const passwordInput = document.getElementById("passwordInput");
+
+        passwordInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkPassword();
+            }
+        });
+
+        function checkPassword() {
+            const userInput = passwordInput.value.trim();
+            const errorText = document.getElementById("errorText");
+
+            if (userInput === correctPassword) {
+                nextStep(2);
+                startTypewriter();
+            } else {
+                errorText.style.display = "block";
+                passwordInput.value = "";
+            }
+        }
+
+        function startTypewriter() {
+            const text1 = "31.07.2009 to Live Counting";
+            const text2 = "Happy Birthday\nMy Wifey...\nHope, You Stay forever With Me!";
+            
+            const subElement = document.getElementById("typeSubtitle");
+            const titleElement = document.getElementById("typeTitle");
+            const descElement = document.getElementById("typeDesc");
+            const btnElement = document.getElementById("step2Btn");
+
+            subElement.innerHTML = "";
+            titleElement.innerHTML = "";
+            descElement.classList.remove("show");
+            btnElement.classList.remove("show");
+
+            let i = 0;
+            function typeSub() {
+                if (i < text1.length) {
+                    subElement.innerHTML += text1.charAt(i);
+                    i++;
+                    setTimeout(typeSub, 50);
+                } else {
+                    setTimeout(typeTitle, 200);
+                }
+            }
+
+            function typeTitle() {
+                let j = 0;
+                function typing() {
+                    if (j < text2.length) {
+                        titleElement.innerHTML += text2.charAt(j) === '\n' ? '<br>' : text2.charAt(j);
+                        j++;
+                        setTimeout(typing, 60);
+                    } else {
+                        setTimeout(() => {
+                            descElement.classList.add("show");
+                        }, 100);
+                        setTimeout(() => {
+                            btnElement.classList.add("show");
+                        }, 400);
+                    }
+                }
+                typing();
+            }
+
+            typeSub();
+        }
+
+        // Love Counter Calculation (From 29 Nov 2023)
+        function updateLoveCounter() {
+            const startDate = new Date("2023-11-29T00:00:00");
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("loveCounter").innerText = `${days} দিন, ${hours} ঘণ্টা, ${minutes} মিনিট, ${seconds} সেকেন্ড!`;
+        }
+        setInterval(updateLoveCounter, 1000);
+
+        // Live Age, Heartbeat, and Life Stats Calculation (From 31 July 2009)
+        function updateLiveLifeStats() {
+            const birthDate = new Date("2009-07-31T00:00:00");
+            const now = new Date();
+            const diff = now - birthDate;
+
+            let years = now.getFullYear() - birthDate.getFullYear();
+            let months = now.getMonth() - birthDate.getMonth();
+            let days = now.getDate() - birthDate.getDate();
+            let hours = now.getHours() - birthDate.getHours();
+            let minutes = now.getMinutes() - birthDate.getMinutes();
+            let seconds = now.getSeconds() - birthDate.getSeconds();
+
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+                days--;
+            }
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+
+            document.getElementById("ageTimerText").innerText = `${years} বছর, ${months} মাস, ${days} দিন, ${hours} ঘণ্টা, ${minutes} মিনিট, ${seconds} সেকেন্ড!`;
+
+            const heartbeats = Math.floor(totalSeconds * (72 / 60));
+            document.getElementById("heartCountVal").innerText = heartbeats.toLocaleString();
+
+            const breaths = Math.floor(totalSeconds * (16 / 60));
+            document.getElementById("breathCountVal").innerText = breaths.toLocaleString();
+        }
+        setInterval(updateLiveLifeStats, 1000);
+
+        const quizData = [
+            {
+                question: "প্রশ্ন ১: আমাদের এই প্রথম কাছাকাছি আসা হয়েছে কবে?",
+                options: ["ক) ২৭/১১/২০২৩", "খ) ২৩/১১/২০২৩", "গ) ২৯/১১/২০২৩", "ঘ) ৩৫/১১/২০২৩"],
+                correct: 2
+            },
+            {
+                question: "প্রশ্ন ২: আমাদের দুইজনের মধ্যে কার রাগ বেশি?",
+                options: ["ক) তোমার", "খ) আমার", "গ) আমাদের", "ঘ) কারোরই না"],
+                correct: 2
+            },
+            {
+                question: "প্রশ্ন ৩: আমাদের প্রথম মেসেঞ্জার বিবাহের ডেট কত?",
+                options: ["ক) ২৬/০১/২০২৪", "খ) ১১/০১/২০২৪", "গ) ১৯/০১/২০২৪", "ঘ) ১৩/০১/২০২৪"],
+                correct: 1
+            },
+            {
+                question: "প্রশ্ন ৪: আজীবন থাকবে তো?",
+                options: ["ক) হুম", "খ) হুম হুম", "গ) হুম হুম হুম", "ঘ) হুম হুম হুম হুম হুম (হুম অনেকগুলা)"],
+                correct: 3
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuizQuestion() {
+            const q = quizData[currentQuizIndex];
+            document.getElementById("quizQuestion").innerText = q.question;
+            const optionsContainer = document.getElementById("quizOptions");
+            optionsContainer.innerHTML = "";
+            document.getElementById("quizResult").innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const label = document.createElement("label");
+                label.innerHTML = `<input type="radio" name="quizOpt" value="${idx}" onclick="selectQuizOption(${idx})"> ${opt}`;
+                optionsContainer.appendChild(label);
+            });
+        }
+
+        function selectQuizOption(selectedIdx) {
+            const q = quizData[currentQuizIndex];
+            const resultEl = document.getElementById("quizResult");
+
+            if (selectedIdx === q.correct) {
+                resultEl.style.color = "#27ae60";
+                resultEl.innerHTML = "🎉 সঠিক উত্তর! পরবর্তী ধাপে যাচ্ছি...";
+                
+                const inputs = document.querySelectorAll('#quizOptions input');
+                inputs.forEach(inp => inp.disabled = true);
+
+                setTimeout(() => {
+                    currentQuizIndex++;
+                    if (currentQuizIndex < quizData.length) {
+                        loadQuizQuestion();
+                    } else {
+                        nextStep(8);
+                    }
+                }, 1000);
+            } else {
+                resultEl.style.color = "#d63031";
+                resultEl.innerHTML = "❌ ভুল হয়েছে প্রিয়! সঠিক উত্তরটি আবার ভেবে চেষ্টা করো।";
+                
+                setTimeout(() => {
+                    const selectedRadio = document.querySelector(`input[name="quizOpt"][value="${selectedIdx}"]`);
+                    if (selectedRadio) selectedRadio.checked = false;
+                }, 400);
+            }
+        }
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+            if (stepNumber === 7) {
+                currentQuizIndex = 0;
+                loadQuizQuestion();
+            }
+        }
+
+        function restartApp() {
+            passwordInput.value = "";
+            document.getElementById("errorText").style.display = "none";
+            nextStep(1);
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active-slide');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active-slide');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
